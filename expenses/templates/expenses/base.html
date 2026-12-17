@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Expense Tracker{% endblock %}</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+        nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid #ddd; padding-bottom: 1rem; }
+        a, button { color: #1457a6; }
+        .actions { display: flex; gap: 1rem; align-items: center; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { padding: .7rem; border-bottom: 1px solid #ddd; text-align: left; }
+        form p { display: grid; gap: .35rem; max-width: 32rem; }
+        input, select, textarea, button { font: inherit; padding: .45rem; }
+        .total { font-size: 1.2rem; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'expenses:list' %}">Expense Tracker</a>
+        {% if user.is_authenticated %}
+            <div class="actions">
+                <span>{{ user.username }}</span>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit">Log out</button>
+                </form>
+            </div>
+        {% endif %}
+    </nav>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
